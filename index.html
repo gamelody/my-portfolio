@@ -34,6 +34,15 @@
       scroll-behavior: smooth;
     }
 
+    /* Penyesuaian untuk Lenis Smooth Scroll */
+    html.lenis, html.lenis body {
+      height: auto;
+    }
+
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+
     body {
       margin: 0;
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -43,8 +52,9 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 2.5rem 1rem;
+      padding: 2.5rem 1rem 4rem;
       line-height: 1.6;
+      overflow-x: hidden;
     }
 
     /* Card Utama & Profil */
@@ -56,7 +66,7 @@
       border: 1px solid var(--border-color);
       max-width: 800px;
       width: 100%;
-      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
     }
 
     .card:hover, .profile-card:hover {
@@ -245,7 +255,7 @@
       }
     }
 
-    /* Desain Kartu Proyek Dark Mode */
+    /* Desain Kartu Proyek Dark Mode + Animasi Reveal */
     .project-card {
       background: var(--card-bg);
       padding: 1.75rem;
@@ -255,10 +265,20 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
-      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s ease,
+                  border-color 0.35s ease;
     }
 
-    .project-card:hover {
+    .project-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .project-card.is-visible:hover {
       transform: translateY(-6px);
       border-color: rgba(56, 189, 248, 0.35);
       box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.7);
@@ -285,10 +305,10 @@
       border-radius: 0.75rem;
     }
 
-    .embed-wrapper iframe,
-    .embed-wrapper blockquote {
+    .embed-wrapper iframe.instagram-media,
+    .embed-wrapper blockquote.instagram-media {
       max-width: 100% !important;
-      width: 100% !important;
+      min-width: 280px !important;
       margin: 0 auto !important;
     }
 
@@ -299,11 +319,98 @@
     }
 
     .youtube-embed iframe {
-      width: 100%;
+      width: 100% !important;
+      max-width: 100% !important;
       aspect-ratio: 16 / 9;
       height: auto;
       border-radius: 0.75rem;
       display: block;
+    }
+
+    /* Bagian CTA Penutup */
+    .cta-section {
+      margin-top: 5rem;
+      max-width: 800px;
+      width: 100%;
+      background: linear-gradient(145deg, #162238 0%, #0f172a 100%);
+      padding: 3rem 2rem;
+      border-radius: 1.5rem;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.7), 0 0 30px rgba(56, 189, 248, 0.08);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section h2 {
+      margin-top: 0;
+      font-size: 1.85rem;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .cta-section p {
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0.75rem auto 2rem;
+      font-size: 1rem;
+    }
+
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .cta-buttons .button {
+      margin-top: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .button-outline {
+      background: var(--surface-bg);
+      color: var(--text-main);
+      padding: 0.85rem 1.85rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border: 1px solid var(--border-color);
+      border-radius: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: all 0.25s ease;
+    }
+
+    .button-outline:hover {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* Footer Ringkas */
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 0.5rem;
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
     }
 
     @media (max-width: 600px) {
@@ -329,15 +436,15 @@
     <nav>
       <h3>Navigasi Proyek</h3>
       <ul>
-        <li><a href="#tanoto">Tanoto Foundation</a></li>
-        <li><a href="#jepara">Wisata Jepara</a></li>
-        <li><a href="#kuliner">Konten Kuliner</a></li>
         <li><a href="#podcast">Podcast</a></li>
         <li><a href="#wonosobo">Pemkab Wonosobo</a></li>
+        <li><a href="#tanoto">Tanoto Foundation</a></li>
+        <li><a href="#kuliner">Konten Kuliner</a></li>
+        <li><a href="#jepara">Wisata Jepara</a></li>
       </ul>
     </nav>
 
-    <a href="#tanoto" class="button">Lihat Proyek Saya</a>
+    <a href="#podcast" class="button">Lihat Proyek Saya</a>
   </div>
 
   <div class="profile-card">
@@ -349,137 +456,7 @@
     </div>
   </div>
 
-  <!-- Bagian 1: Tanoto Foundation -->
-  <section class="projects" id="tanoto">
-    <h2>Tanoto Foundation</h2>
-    <div class="project-grid">
-      <div class="project-card">
-        <div>
-          <h3>Pembelajaran Digitalisasi Numerasi Gen-Alpha</h3>
-          <p>Dalam proyek ini, kami bekerja sama dengan Tanoto Foundation membuat video tentang praktik baik mengajar yang dilakukan oleh guru-guru sekolah dasar.</p>
-        </div>
-        <div class="embed-wrapper">
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DJS22Fbh9Tq/" data-instgrm-version="14"></blockquote>
-        </div>  
-      </div>
-
-      <div class="project-card">
-        <div>
-          <h3>Mengenalkan Pantai Melalui Literasi Big Book</h3>
-          <p>Dalam proyek ini, kami bekerja sama dengan Tanoto Foundation membuat video tentang praktik baik mengajar yang dilakukan oleh guru-guru sekolah dasar.</p>
-        </div>
-        <div class="embed-wrapper">
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DJBJmckhVt5/" data-instgrm-version="14"></blockquote>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div>
-          <h3>Membaca Jadi Menyenangkan dengan Program Sabuk Besi</h3>
-          <p>Dalam proyek ini, kami bekerja sama dengan Tanoto Foundation membuat video tentang praktik baik mengajar yang dilakukan oleh guru-guru sekolah dasar.</p>
-        </div>
-        <div class="embed-wrapper">
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DIsKIIRBRSh/" data-instgrm-version="14"></blockquote>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div>
-          <h3>Belajar Report Text Lewat Misi Detektif Digital</h3>
-          <p>Dalam proyek ini, kami bekerja sama dengan Tanoto Foundation membuat video tentang praktik baik mengajar yang dilakukan oleh guru-guru sekolah.</p>
-        </div>
-        <div class="embed-wrapper">
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgRmuZqg8Hi/" data-instgrm-version="14"></blockquote>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div>
-          <h3>Pembelajaran Interaktif dengan Artificial Intelligence di Ruang Kelas (PINTAR)</h3>
-          <p>Dalam proyek ini, kami bekerja sama dengan Tanoto Foundation membuat video tentang praktik baik mengajar yang dilakukan oleh guru-guru sekolah.</p>
-        </div>
-        <div class="embed-wrapper">
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgPOT2JgBiZ/" data-instgrm-version="14"></blockquote>
-        </div>
-      </div>
-	  
-	  <div class="project-card">
-        <div>
-          <h3>Saat Bermain Menjadi Bagian dari Pengasuhan</h3>
-          <p>Di podcast ini saya bertugas sebagai penata kamera dan lighting serta operator switcher.</p>
-        </div>
-        <div class="embed-wrapper youtube-embed">
-          <iframe src="https://www.youtube-nocookie.com/embed/KN79LvjI-nQ" title="Main Bareng Tumbuh Bareng" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Bagian 2: Wisata Jepara -->
-  <section class="projects" id="jepara">
-    <h2>Promosi Wisata Jepara</h2>
-    <div class="project-grid">  
-      <div class="project-card">
-        <div>
-          <h3>Konten Kuliner Khas Jepara</h3>
-          <p>Dalam proyek ini, kami bekerja sama dengan Pemkab Jepara membuat video untuk mempromosikan wisata di Jepara.</p>
-        </div>
-        <div class="embed-wrapper">
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DFxFIxaA-53/" data-instgrm-version="14"></blockquote>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div>
-          <h3>Konten Promosi Wisata Pantai Tanjung Gelam Jepara</h3>
-          <p>Dalam proyek ini, kami bekerja sama dengan Pemkab Jepara membuat video untuk mempromosikan wisata di Jepara.</p>
-        </div>
-        <div class="embed-wrapper">
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DHqls_2NxtI/" data-instgrm-version="14"></blockquote>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Bagian 3: Konten Kuliner -->
-  <section class="projects" id="kuliner">
-    <h2>Pembuatan Konten Kuliner</h2>
-    <div class="project-grid">
-      <div class="project-card">
-        <div>
-          <h3>Rekomendasi Cafe Semarang</h3>
-          <p>Dalam proyek ini, kami bekerja sama dengan beberapa Cafe untuk mempromosikan usaha mereka.</p>
-        </div>
-        <div class="embed-wrapper">
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DFNDtnjuINC/" data-instgrm-version="14"></blockquote>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div>
-          <h3>Rekomendasi Cafe Semarang</h3>
-          <p>Dalam proyek ini, kami bekerja sama dengan beberapa Cafe untuk mempromosikan usaha mereka.</p>
-        </div>
-        <div class="embed-wrapper">
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DFe_0vOttqD/" data-instgrm-version="14"></blockquote>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div>
-          <h3>Rekomendasi UMKM Daerah</h3>
-          <p>Dalam proyek ini, kami mengunjungi UMKM daerah untuk mencicipi jajanan viral dan mempromosikannya.</p>
-        </div>
-        <div class="embed-wrapper">
-          <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@tribunjateng/video/7471198771959844114" data-video-id="7471198771959844114" style="max-width: 325px; min-width: 225px;">
-            <section></section>
-          </blockquote>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Bagian 4: Podcast -->
+  <!-- 1. Podcast -->
   <section class="projects" id="podcast">
     <h2>Podcast Bersama Narasumber Hebat</h2>
     <div class="project-grid">
@@ -515,7 +492,7 @@
     </div>
   </section>
 
-  <!-- Bagian 5: Membersamai Pemerintahan Kabupaten Wonosobo -->
+  <!-- 2. Membersamai Pemerintahan Kabupaten Wonosobo -->
   <section class="projects" id="wonosobo">
     <h2>Proyek Bersama Pemerintahan Kabupaten Wonosobo</h2>
     <div class="project-grid">
@@ -525,7 +502,6 @@
           <p>Di video ini, Ketua TP PKK Wonosobo melakukan kunjungan ke salah satu kecamatan di Wonosobo untuk menilik bagaimana kegiatan PKK berjalan.</p>
         </div>
         <div class="embed-wrapper youtube-embed">
-          <!-- Ganti ID hAoeZDpdWUs di bawah ini jika memiliki link YouTube khusus untuk Monev PKK Wonosobo -->
           <iframe src="https://www.youtube-nocookie.com/embed/hAoeZDpdWUs" title="Monev PKK Wonosobo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
       </div>
@@ -562,9 +538,216 @@
     </div>
   </section>
 
+  <!-- 3. Tanoto Foundation -->
+  <section class="projects" id="tanoto">
+    <h2>Tanoto Foundation</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <div>
+          <h3>Pembelajaran Digitalisasi Numerasi Gen-Alpha</h3>
+          <p>Dalam proyek ini, kami bekerja sama dengan Tanoto Foundation membuat video tentang praktik baik mengajar yang dilakukan oleh guru-guru sekolah dasar.</p>
+        </div>
+        <div class="embed-wrapper">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DJS22Fbh9Tq/" data-instgrm-version="14">
+            <a href="https://www.instagram.com/reel/DJS22Fbh9Tq/" target="_blank">Lihat postingan ini di Instagram</a>
+          </blockquote>
+        </div>  
+      </div>
+
+      <div class="project-card">
+        <div>
+          <h3>Mengenalkan Pantai Melalui Literasi Big Book</h3>
+          <p>Dalam proyek ini, kami bekerja sama dengan Tanoto Foundation membuat video tentang praktik baik mengajar yang dilakukan oleh guru-guru sekolah dasar.</p>
+        </div>
+        <div class="embed-wrapper">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DJBJmckhVt5/" data-instgrm-version="14">
+            <a href="https://www.instagram.com/reel/DJBJmckhVt5/" target="_blank">Lihat postingan ini di Instagram</a>
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <h3>Membaca Jadi Menyenangkan dengan Program Sabuk Besi</h3>
+          <p>Dalam proyek ini, kami bekerja sama dengan Tanoto Foundation membuat video tentang praktik baik mengajar yang dilakukan oleh guru-guru sekolah dasar.</p>
+        </div>
+        <div class="embed-wrapper">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DIsKIIRBRSh/" data-instgrm-version="14">
+            <a href="https://www.instagram.com/reel/DIsKIIRBRSh/" target="_blank">Lihat postingan ini di Instagram</a>
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <h3>Belajar Report Text Lewat Misi Detektif Digital</h3>
+          <p>Dalam proyek ini, kami bekerja sama dengan Tanoto Foundation membuat video tentang praktik baik mengajar yang dilakukan oleh guru-guru sekolah.</p>
+        </div>
+        <div class="embed-wrapper">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgRmuZqg8Hi/" data-instgrm-version="14">
+            <a href="https://www.instagram.com/reel/DgRmuZqg8Hi/" target="_blank">Lihat postingan ini di Instagram</a>
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <h3>Pembelajaran Interaktif dengan Artificial Intelligence di Ruang Kelas (PINTAR)</h3>
+          <p>Dalam proyek ini, kami bekerja sama dengan Tanoto Foundation membuat video tentang praktik baik mengajar yang dilakukan oleh guru-guru sekolah.</p>
+        </div>
+        <div class="embed-wrapper">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgPOT2JgBiZ/" data-instgrm-version="14">
+            <a href="https://www.instagram.com/reel/DgPOT2JgBiZ/" target="_blank">Lihat postingan ini di Instagram</a>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Konten Kuliner -->
+  <section class="projects" id="kuliner">
+    <h2>Pembuatan Konten Kuliner</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <div>
+          <h3>Rekomendasi Cafe Semarang</h3>
+          <p>Dalam proyek ini, kami bekerja sama dengan beberapa Cafe untuk mempromosikan usaha mereka.</p>
+        </div>
+        <div class="embed-wrapper">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DFNDtnjuINC/" data-instgrm-version="14">
+            <a href="https://www.instagram.com/reel/DFNDtnjuINC/" target="_blank">Lihat postingan ini di Instagram</a>
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <h3>Rekomendasi Cafe Semarang</h3>
+          <p>Dalam proyek ini, kami bekerja sama dengan beberapa Cafe untuk mempromosikan usaha mereka.</p>
+        </div>
+        <div class="embed-wrapper">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DFe_0vOttqD/" data-instgrm-version="14">
+            <a href="https://www.instagram.com/reel/DFe_0vOttqD/" target="_blank">Lihat postingan ini di Instagram</a>
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <h3>Rekomendasi UMKM Daerah</h3>
+          <p>Dalam proyek ini, kami mengunjungi UMKM daerah untuk mencicipi jajanan viral dan mempromosikannya.</p>
+        </div>
+        <div class="embed-wrapper">
+          <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@tribunjateng/video/7471198771959844114" data-video-id="7471198771959844114" style="max-width: 325px; min-width: 225px;">
+            <section></section>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Wisata Jepara -->
+  <section class="projects" id="jepara">
+    <h2>Promosi Wisata Jepara</h2>
+    <div class="project-grid">  
+      <div class="project-card">
+        <div>
+          <h3>Konten Kuliner Khas Jepara</h3>
+          <p>Dalam proyek ini, kami bekerja sama dengan Pemkab Jepara membuat video untuk mempromosikan wisata di Jepara.</p>
+        </div>
+        <div class="embed-wrapper">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DFxFIxaA-53/" data-instgrm-version="14">
+            <a href="https://www.instagram.com/reel/DFxFIxaA-53/" target="_blank">Lihat postingan ini di Instagram</a>
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <h3>Konten Promosi Wisata Pantai Tanjung Gelam Jepara</h3>
+          <p>Dalam proyek ini, kami bekerja sama dengan Pemkab Jepara membuat video untuk mempromosikan wisata di Jepara.</p>
+        </div>
+        <div class="embed-wrapper">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DHqls_2NxtI/" data-instgrm-version="14">
+            <a href="https://www.instagram.com/reel/DHqls_2NxtI/" target="_blank">Lihat postingan ini di Instagram</a>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bagian CTA Penutup -->
+  <section class="cta-section" id="kontak">
+    <h2>Tertarik Berkolaborasi?</h2>
+    <p>Saya terbuka untuk proyek Video Editing, Graphic Design, dokumentasi acara, maupun produksi konten kreatif. Mari diskusikan kebutuhan visual Anda.</p>
+    
+    <div class="cta-buttons">
+      <a href="mailto:galiih33@gmail.com?subject=Diskusi%20Proyek%20Kreatif" class="button">
+        <i class="fas fa-envelope"></i> Kirim Email
+      </a>
+      <a href="https://www.linkedin.com/in/arif-galih-7919321b5/" target="_blank" class="button-outline">
+        <i class="fab fa-linkedin"></i> Terhubung di LinkedIn
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div>&copy; 2026 Arif Galih Aji Himawan. All rights reserved.</div>
+    <a href="#">Kembali ke atas &uarr;</a>
+  </footer>
+
   <!-- Instagram & TikTok Embed Scripts -->
   <script async src="https://www.instagram.com/embed.js"></script>
   <script async src="https://www.tiktok.com/embed.js"></script>
+
+  <!-- Lenis Smooth Scroll & Animasi Kartu Fluid -->
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script>
+    // 1. Inisialisasi Scroll Mouse Lembut & Fluid (Lenis)
+    const lenis = new Lenis({
+      duration: 1.25,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      wheelMultiplier: 0.9
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    // 2. Buat klik link navigasi (#podcast, #wonosobo, dll.) meluncur halus
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') {
+          e.preventDefault();
+          lenis.scrollTo(0);
+          return;
+        }
+        const targetEl = document.querySelector(targetId);
+        if (targetEl) {
+          e.preventDefault();
+          lenis.scrollTo(targetEl, { offset: -30 });
+        }
+      });
+    });
+
+    // 3. Animasi kartu proyek muncul lembut saat di-scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.project-card').forEach((card) => {
+      observer.observe(card);
+    });
+  </script>
 
 </body>
 </html>

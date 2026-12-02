@@ -59,7 +59,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 0 1rem 4rem;
+      padding: 0 1rem 5rem;
       line-height: 1.55;
       overflow-x: hidden;
     }
@@ -140,7 +140,6 @@
       position: relative;
     }
 
-    /* Garis Rainbow Tipis di Atas Card */
     .rainbow-strip {
       position: absolute;
       top: 0;
@@ -203,12 +202,12 @@
       box-shadow: 1px 1px 0px var(--ink);
     }
 
-    /* Navigasi Kategori Colorful */
-    nav {
-      margin: 2rem 0 1rem;
+    /* Filter Kategori Interaktif */
+    .filter-nav {
+      margin: 2rem 0 0.5rem;
     }
 
-    nav h3 {
+    .filter-nav h3 {
       font-family: 'Archivo Black', sans-serif;
       font-size: 0.85rem;
       text-transform: uppercase;
@@ -220,38 +219,38 @@
       padding: 0.25rem 0.85rem;
     }
 
-    nav ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
+    .filter-buttons {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 0.65rem;
     }
 
-    nav ul li a {
-      display: inline-block;
-      padding: 0.45rem 1rem;
+    .filter-btn {
+      font-family: 'Space Grotesk', sans-serif;
+      padding: 0.5rem 1rem;
       background: var(--white);
       color: var(--ink);
-      text-decoration: none;
       font-size: 0.9rem;
       font-weight: 700;
       border: 2.5px solid var(--ink);
       box-shadow: 3px 3px 0px var(--ink);
+      cursor: pointer;
       transition: all 0.15s ease;
     }
 
-    /* Variasi warna hover untuk 8 tombol navigasi */
-    nav ul li:nth-child(1) a:hover { background: var(--pop-red); color: var(--white); }
-    nav ul li:nth-child(2) a:hover { background: var(--pop-blue); }
-    nav ul li:nth-child(3) a:hover { background: var(--pop-green); }
-    nav ul li:nth-child(4) a:hover { background: var(--pop-pink); }
-    nav ul li:nth-child(5) a:hover { background: var(--pop-purple); }
-    nav ul li:nth-child(6) a:hover { background: var(--pop-yellow); }
-    nav ul li:nth-child(7) a:hover { background: var(--pop-blue); }
-    nav ul li:nth-child(8) a:hover { background: var(--pop-green); }
+    .filter-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0px var(--ink);
+      background: var(--pop-yellow);
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      color: var(--pop-yellow);
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0px var(--pop-red);
+    }
 
     /* Tombol Utama */
     .button {
@@ -336,6 +335,10 @@
       width: 100%;
     }
 
+    .projects.hidden-section {
+      display: none;
+    }
+
     .category-banner {
       display: flex;
       justify-content: space-between;
@@ -349,7 +352,6 @@
       gap: 1rem;
     }
 
-    /* Variasi Warna Banner per Kategori */
     .banner-red    { background-color: var(--pop-red); }
     .banner-blue   { background-color: var(--pop-blue); }
     .banner-green  { background-color: var(--pop-green); }
@@ -428,6 +430,31 @@
       box-shadow: 9px 9px 0px var(--ink);
     }
 
+    /* Role & Software Tags */
+    .role-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .role-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 0.18rem 0.55rem;
+      border: 2px solid var(--ink);
+      background: var(--bg-paper);
+      color: var(--ink);
+    }
+
+    .tag-shoot  { background: var(--pop-yellow); }
+    .tag-edit   { background: var(--pop-blue); }
+    .tag-motion { background: var(--pop-pink); }
+    .tag-design { background: var(--pop-green); }
+    .tag-audio  { background: var(--pop-purple); }
+
     .project-card h3 {
       font-family: 'Archivo Black', sans-serif;
       margin: 0 0 0.65rem;
@@ -458,7 +485,7 @@
       margin: 0 auto !important;
     }
 
-    /* Bingkai YouTube dengan Border Hitam Tegas */
+    /* Bingkai YouTube / Google Drive */
     .youtube-embed {
       background: var(--ink);
       border: 3px solid var(--ink);
@@ -473,18 +500,92 @@
       display: block;
     }
 
-    /* Bingkai Gambar / Poster Desain Grafis */
-    .image-embed {
-      border: 3px solid var(--ink);
-      background: var(--bg-paper);
-      overflow: hidden;
+    /* Floating Navigation / Quick-Jump Menu */
+    .floating-nav {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.65rem;
     }
 
-    .image-embed img {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: cover;
+    .floating-menu {
+      background: var(--white);
+      border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0px var(--ink);
+      padding: 0.75rem;
+      display: none;
+      flex-direction: column;
+      gap: 0.4rem;
+      min-width: 210px;
+    }
+
+    .floating-menu.open {
+      display: flex;
+    }
+
+    .floating-menu-title {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      background: var(--ink);
+      color: var(--pop-yellow);
+      padding: 0.25rem 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .floating-menu a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.35rem 0.6rem;
+      border: 2px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .floating-menu a:hover {
+      background: var(--pop-yellow);
+      border-color: var(--ink);
+    }
+
+    .floating-actions {
+      display: flex;
+      gap: 0.65rem;
+    }
+
+    .fab-btn {
+      background: var(--pop-yellow);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0px var(--ink);
+      height: 3.15rem;
+      padding: 0 1rem;
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .fab-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--ink);
+    }
+
+    .fab-top {
+      background: var(--ink);
+      color: var(--pop-yellow);
+      width: 3.15rem;
+      padding: 0;
     }
 
     /* Bagian CTA Penutup */
@@ -582,24 +683,6 @@
       font-size: 0.9rem;
     }
 
-    footer a {
-      background: var(--ink);
-      color: var(--pop-yellow);
-      text-decoration: none;
-      display: inline-block;
-      margin-top: 0.75rem;
-      padding: 0.4rem 1rem;
-      font-family: 'Archivo Black', sans-serif;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      border: 2px solid var(--ink);
-    }
-
-    footer a:hover {
-      background: var(--pop-red);
-      color: var(--white);
-    }
-
     @media (max-width: 600px) {
       .profile-card {
         justify-content: center;
@@ -610,6 +693,10 @@
       }
       .top-bar-status {
         display: none;
+      }
+      .floating-nav {
+        bottom: 1rem;
+        right: 1rem;
       }
     }
   </style>
@@ -638,19 +725,17 @@
       <a href="mailto:galiih33@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
     </div>
 
-    <nav>
-      <h3>Pilih Kategori Proyek</h3>
-      <ul>
-        <li><a href="#podcast">Podcast</a></li>
-        <li><a href="#wonosobo">Pemkab Wonosobo</a></li>
-        <li><a href="#tanoto">Tanoto Foundation</a></li>
-        <li><a href="#kuliner">Konten Kuliner</a></li>
-        <li><a href="#jepara">Wisata Jepara</a></li>
-        <li><a href="#mograph">Motion Graphics</a></li>
-        <li><a href="#desain">Desain Grafis</a></li>
-        <li><a href="#personal">Personal Projects</a></li>
-      </ul>
-    </nav>
+    <!-- Filter Kategori Interaktif -->
+    <div class="filter-nav">
+      <h3>Filter Tampilan Karya</h3>
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">Semua Karya (30)</button>
+        <button class="filter-btn" data-filter="video">Video &amp; Podcast (17)</button>
+        <button class="filter-btn" data-filter="mograph">Motion Graphics (05)</button>
+        <button class="filter-btn" data-filter="desain">Desain Grafis (05)</button>
+        <button class="filter-btn" data-filter="personal">Personal Projects (04)</button>
+      </div>
+    </div>
 
     <a href="#podcast" class="button">Mulai Jelajahi &darr;</a>
   </div>
@@ -665,7 +750,7 @@
   </div>
 
   <!-- 1. Podcast (Banner Merah Coral) -->
-  <section class="projects" id="podcast">
+  <section class="projects" id="podcast" data-group="video">
     <div class="category-banner banner-red">
       <h2>Podcast Narasumber</h2>
       <div class="category-count">
@@ -677,38 +762,53 @@
     <div class="project-grid">
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-shoot">Shooting</span>
+            <span class="role-tag tag-edit">Video Editing</span>
+            <span class="role-tag tag-audio">Audio Mixing</span>
+          </div>
           <h3>Podcast Bersama Penulis Buku</h3>
           <p>Saya melakukan shooting dan editing dalam pembuatan podcast agar visual dan audio dapat dinikmati secara maksimal oleh penonton.</p>
         </div>
         <div class="embed-wrapper youtube-embed">
-          <iframe src="https://www.youtube-nocookie.com/embed/GemWH_v5J1Y" title="Podcast Bersama Penulis Buku" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/GemWH_v5J1Y" title="Podcast Bersama Penulis Buku" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
       </div>
       
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-shoot">Shooting</span>
+            <span class="role-tag tag-edit">Video Editing</span>
+            <span class="role-tag tag-audio">Audio Mixing</span>
+          </div>
           <h3>Podcast Bersama BNN</h3>
           <p>Saya melakukan shooting dan editing dalam pembuatan podcast agar visual dan audio dapat dinikmati secara maksimal oleh penonton.</p>
         </div>
         <div class="embed-wrapper youtube-embed">
-          <iframe src="https://www.youtube-nocookie.com/embed/NItERaaCmcw" title="Podcast Bersama BNN" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/NItERaaCmcw" title="Podcast Bersama BNN" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
       </div>
       
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-shoot">Shooting</span>
+            <span class="role-tag tag-edit">Video Editing</span>
+            <span class="role-tag tag-audio">Audio Mixing</span>
+          </div>
           <h3>Podcast Bersama DPMPTSP Kabupaten Kendal</h3>
           <p>Saya melakukan shooting dan editing dalam pembuatan podcast agar visual dan audio dapat dinikmati secara maksimal oleh penonton.</p>
         </div>
         <div class="embed-wrapper youtube-embed">
-          <iframe src="https://www.youtube-nocookie.com/embed/jWZfV7_Yr7s" title="Podcast Bersama DPMPTSP Kabupaten Kendal" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/jWZfV7_Yr7s" title="Podcast Bersama DPMPTSP Kabupaten Kendal" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 2. Pemkab Wonosobo (Banner Biru Langit) -->
-  <section class="projects" id="wonosobo">
+  <section class="projects" id="wonosobo" data-group="video">
     <div class="category-banner banner-blue">
       <h2>Pemkab Wonosobo</h2>
       <div class="category-count">
@@ -720,48 +820,64 @@
     <div class="project-grid">
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-shoot">Shooting</span>
+            <span class="role-tag tag-edit">Video Editing</span>
+          </div>
           <h3>Monev PKK Wonosobo</h3>
           <p>Di video ini, Ketua TP PKK Wonosobo melakukan kunjungan ke salah satu kecamatan di Wonosobo untuk menilik bagaimana kegiatan PKK berjalan.</p>
         </div>
         <div class="embed-wrapper youtube-embed">
-          <iframe src="https://www.youtube-nocookie.com/embed/hAoeZDpdWUs" title="Monev PKK Wonosobo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/hAoeZDpdWUs" title="Monev PKK Wonosobo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
       </div>
       
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-shoot">Shooting</span>
+            <span class="role-tag tag-edit">Video Editing</span>
+          </div>
           <h3>Gerakan Lingkungan Wonosobo Resik dan Asri</h3>
           <p>Di video ini, kami bertanya langsung kepada kepala DLH Kabupaten Wonosobo untuk mengetahui bagaimana kiprahnya dalam menjaga lingkungan di Wonosobo.</p>
         </div>
         <div class="embed-wrapper youtube-embed">
-          <iframe src="https://www.youtube-nocookie.com/embed/8A2Ycv1uekk" title="GELORA Wonosobo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/8A2Ycv1uekk" title="GELORA Wonosobo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
       </div>
       
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-shoot">Shooting</span>
+            <span class="role-tag tag-edit">Video Editing</span>
+          </div>
           <h3>Program Sekolah Siaga Kependudukan</h3>
           <p>Sekolah Siaga Kependudukan merupakan salah satu program unggulan di Kabupaten Wonosobo.</p>
         </div>
         <div class="embed-wrapper youtube-embed">
-          <iframe src="https://www.youtube-nocookie.com/embed/Lh1pzNDFNLI" title="Edukasi Remaja Lewat Program SSK" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/Lh1pzNDFNLI" title="Edukasi Remaja Lewat Program SSK" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
       </div>
       
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-shoot">Shooting</span>
+            <span class="role-tag tag-edit">Podcast Editing</span>
+          </div>
           <h3>Wonosobo Menuju Destinasi Wisata Dunia</h3>
           <p>Di podcast Tribunnews kali ini, Bupati Wonosobo berbagi cerita tentang regenerasi petani, pengembangan agribisnis, potensi pariwisata, pembangunan infrastruktur, hingga kuliner khas seperti Tempe Kemul dan Mie Ongklok.</p>
         </div>
         <div class="embed-wrapper youtube-embed">
-          <iframe src="https://www.youtube-nocookie.com/embed/OmFCMzy7FYk" title="Pariwisata Wonosobo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/OmFCMzy7FYk" title="Pariwisata Wonosobo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 3. Tanoto Foundation (Banner Hijau Mint) -->
-  <section class="projects" id="tanoto">
+  <section class="projects" id="tanoto" data-group="video">
     <div class="category-banner banner-green">
       <h2>Tanoto Foundation</h2>
       <div class="category-count">
@@ -773,6 +889,10 @@
     <div class="project-grid">
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-shoot">Shooting</span>
+            <span class="role-tag tag-edit">Reels Editing</span>
+          </div>
           <h3>Pembelajaran Digitalisasi Numerasi Gen-Alpha</h3>
           <p>Dalam proyek ini, kami bekerja sama dengan Tanoto Foundation membuat video tentang praktik baik mengajar yang dilakukan oleh guru-guru sekolah dasar.</p>
         </div>
@@ -785,6 +905,10 @@
 
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-shoot">Shooting</span>
+            <span class="role-tag tag-edit">Reels Editing</span>
+          </div>
           <h3>Mengenalkan Pantai Melalui Literasi Big Book</h3>
           <p>Dalam proyek ini, kami bekerja sama dengan Tanoto Foundation membuat video tentang praktik baik mengajar yang dilakukan oleh guru-guru sekolah dasar.</p>
         </div>
@@ -797,6 +921,10 @@
 
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-shoot">Shooting</span>
+            <span class="role-tag tag-edit">Reels Editing</span>
+          </div>
           <h3>Membaca Jadi Menyenangkan dengan Program Sabuk Besi</h3>
           <p>Dalam proyek ini, kami bekerja sama dengan Tanoto Foundation membuat video tentang praktik baik mengajar yang dilakukan oleh guru-guru sekolah dasar.</p>
         </div>
@@ -809,6 +937,10 @@
 
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-shoot">Shooting</span>
+            <span class="role-tag tag-edit">Reels Editing</span>
+          </div>
           <h3>Belajar Report Text Lewat Misi Detektif Digital</h3>
           <p>Dalam proyek ini, kami bekerja sama dengan Tanoto Foundation membuat video tentang praktik baik mengajar yang dilakukan oleh guru-guru sekolah.</p>
         </div>
@@ -821,6 +953,10 @@
 
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-shoot">Shooting</span>
+            <span class="role-tag tag-edit">Reels Editing</span>
+          </div>
           <h3>Pembelajaran Interaktif dengan Artificial Intelligence di Ruang Kelas (PINTAR)</h3>
           <p>Dalam proyek ini, kami bekerja sama dengan Tanoto Foundation membuat video tentang praktik baik mengajar yang dilakukan oleh guru-guru sekolah.</p>
         </div>
@@ -834,7 +970,7 @@
   </section>
 
   <!-- 4. Konten Kuliner (Banner Pink Pastel) -->
-  <section class="projects" id="kuliner">
+  <section class="projects" id="kuliner" data-group="video">
     <div class="category-banner banner-pink">
       <h2>Konten Kuliner</h2>
       <div class="category-count">
@@ -846,6 +982,10 @@
     <div class="project-grid">
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-shoot">Shooting</span>
+            <span class="role-tag tag-edit">Short-Form Editing</span>
+          </div>
           <h3>Rekomendasi Cafe Semarang</h3>
           <p>Dalam proyek ini, kami bekerja sama dengan beberapa Cafe untuk mempromosikan usaha mereka.</p>
         </div>
@@ -858,6 +998,10 @@
 
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-shoot">Shooting</span>
+            <span class="role-tag tag-edit">Short-Form Editing</span>
+          </div>
           <h3>Rekomendasi Cafe Semarang</h3>
           <p>Dalam proyek ini, kami bekerja sama dengan beberapa Cafe untuk mempromosikan usaha mereka.</p>
         </div>
@@ -870,6 +1014,10 @@
 
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-shoot">Shooting</span>
+            <span class="role-tag tag-edit">TikTok Editing</span>
+          </div>
           <h3>Rekomendasi UMKM Daerah</h3>
           <p>Dalam proyek ini, kami mengunjungi UMKM daerah untuk mencicipi jajanan viral dan mempromosikannya.</p>
         </div>
@@ -883,7 +1031,7 @@
   </section>
 
   <!-- 5. Wisata Jepara (Banner Ungu Lavender) -->
-  <section class="projects" id="jepara">
+  <section class="projects" id="jepara" data-group="video">
     <div class="category-banner banner-purple">
       <h2>Wisata Jepara</h2>
       <div class="category-count">
@@ -895,6 +1043,10 @@
     <div class="project-grid">  
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-shoot">Shooting</span>
+            <span class="role-tag tag-edit">Reels Editing</span>
+          </div>
           <h3>Konten Kuliner Khas Jepara</h3>
           <p>Dalam proyek ini, kami bekerja sama dengan Pemkab Jepara membuat video untuk mempromosikan wisata di Jepara.</p>
         </div>
@@ -907,6 +1059,10 @@
 
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-shoot">Shooting</span>
+            <span class="role-tag tag-edit">Reels Editing</span>
+          </div>
           <h3>Konten Promosi Wisata Pantai Tanjung Gelam Jepara</h3>
           <p>Dalam proyek ini, kami bekerja sama dengan Pemkab Jepara membuat video untuk mempromosikan wisata di Jepara.</p>
         </div>
@@ -920,7 +1076,7 @@
   </section>
   
   <!-- 6. Motion Graphics (Banner Kuning Pop) -->
-  <section class="projects" id="mograph">
+  <section class="projects" id="mograph" data-group="mograph">
     <div class="category-banner banner-yellow">
       <h2>Motion Graphics</h2>
       <div class="category-count">
@@ -932,21 +1088,30 @@
     <div class="project-grid">
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-motion">Motion Graphics</span>
+            <span class="role-tag tag-design">Event Bumper</span>
+          </div>
           <h3>Bumper Opening Debat Publik Calon Walikota dan Calon Wakil Walikota Tegal</h3>
-          <p>Pada project ini saya mengerjakan kebutuhan motion graphic untuk mendukung jalannya acara Debat Publik di Kota Tegal</p>
+          <p>Pada project ini saya mengerjakan kebutuhan motion graphic untuk mendukung jalannya acara Debat Publik di Kota Tegal.</p>
         </div>
         <div class="embed-wrapper youtube-embed">
-          <iframe src="https://www.youtube-nocookie.com/embed/4T_mwZSr0uo" title="Motion Graphics 1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/4T_mwZSr0uo" title="Motion Graphics 1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
       </div>
 
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-motion">Motion Graphics</span>
+            <span class="role-tag tag-design">Event Bumper</span>
+          </div>
           <h3>Bumper Launching Tribun Banyumas</h3>
-          <p>Pada project ini saya mengerjakan motion graphic untuk kebutuhan acara launching media Tribun Banyumas</p>
+          <p>Pada project ini saya mengerjakan motion graphic untuk kebutuhan acara launching media Tribun Banyumas.</p>
         </div>
         <div class="embed-wrapper youtube-embed">
           <iframe 
+            loading="lazy"
             src="https://drive.google.com/file/d/1nLxAo16RhBBajkVRUmB6hxzR6GOdWnlW/preview" 
             title="Bumper Acara Launching Tribun Banyumas" 
             frameborder="0" 
@@ -958,11 +1123,16 @@
       
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-motion">Motion Graphics</span>
+            <span class="role-tag tag-design">Event Bumper</span>
+          </div>
           <h3>Bumper Acara Anugerah Bumdesa Kabupaten Banyumas</h3>
-          <p>Pada project ini saya mengerjakan kebutuhan motion graphic untuk acara Anugerah Bumdesa di Kabupaten Banyumas</p>
+          <p>Pada project ini saya mengerjakan kebutuhan motion graphic untuk acara Anugerah Bumdesa di Kabupaten Banyumas.</p>
         </div>
         <div class="embed-wrapper youtube-embed">
           <iframe 
+            loading="lazy"
             src="https://drive.google.com/file/d/1Yg4O1DpQwefir6iOIZfvWJAfXDgMmHgY/preview" 
             title="Bumper Acara Anugerah Bumdesa 2026 Banyumas" 
             frameborder="0" 
@@ -974,8 +1144,12 @@
       
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-motion">2D Animation</span>
+            <span class="role-tag tag-design">Promo Video</span>
+          </div>
           <h3>Promosi PMB Stikes Telogorejo Semarang</h3>
-          <p>Pada project ini saya mengerjakan animasi untuk promosi PMB Stikes Telogorejo Semarang</p>
+          <p>Pada project ini saya mengerjakan animasi untuk promosi PMB Stikes Telogorejo Semarang.</p>
         </div>
         <div class="embed-wrapper">
           <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/B7sSiQGhLaf/" data-instgrm-version="14">
@@ -986,8 +1160,12 @@
       
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-motion">2D Animation</span>
+            <span class="role-tag tag-design">Promo Video</span>
+          </div>
           <h3>Motion Grafis Promosi S1 Farmasi Stikes Telogorejo Semarang</h3>
-          <p>Pada project ini saya mengerjakan animasi untuk promosi Jurusan S1 Farmasi Stikes Telogorejo Semarang</p>
+          <p>Pada project ini saya mengerjakan animasi untuk promosi Jurusan S1 Farmasi Stikes Telogorejo Semarang.</p>
         </div>
         <div class="embed-wrapper">
           <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/CAsQf7Rhxhc/" data-instgrm-version="14">
@@ -999,7 +1177,7 @@
   </section>
 
   <!-- 7. Desain Grafis (Banner Biru Langit) -->
-  <section class="projects" id="desain">
+  <section class="projects" id="desain" data-group="desain">
     <div class="category-banner banner-blue">
       <h2>Desain Grafis</h2>
       <div class="category-count">
@@ -1011,6 +1189,10 @@
     <div class="project-grid">
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-design">Editorial Zine</span>
+            <span class="role-tag tag-shoot">Interview</span>
+          </div>
           <h3>Grafis Bertajuk Zine Success Story</h3>
           <p>Kami mewawancarai salah satu pegiat bisnis muda di Semarang untuk bercerita tentang kiprahnya berkecimpung di dunia bisnis.</p>
         </div>
@@ -1023,6 +1205,10 @@
 
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-design">Editorial Zine</span>
+            <span class="role-tag tag-motion">Carousel</span>
+          </div>
           <h3>Grafis Bertajuk Zine Informatif</h3>
           <p>Saya membuat carousel berdasarkan apa yang sedang ramai di internet kemudian mengemasnya untuk jadi informasi tambahan ke publik.</p>
         </div>
@@ -1035,6 +1221,10 @@
       
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-design">Carousel Design</span>
+            <span class="role-tag tag-shoot">Interview</span>
+          </div>
           <h3>Grafis Carousel Success Story</h3>
           <p>Saya mewawancarai salah satu penyanyi spesialis mandarin di Semarang tentang kiprahnya di dunia tarik suara.</p>
         </div>
@@ -1047,6 +1237,10 @@
       
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-design">Key Visual</span>
+            <span class="role-tag tag-motion">Snap &amp; Paste</span>
+          </div>
           <h3>Grafis Peringatan Hari Besar</h3>
           <p>Saya membuat desain peringatan hari Sumpah Pemuda dengan style Snap and Paste gagasan mr.kinur (salah seorang desainer grafis).</p>
         </div>
@@ -1059,6 +1253,10 @@
       
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-design">Event Flyer</span>
+            <span class="role-tag tag-shoot">Commercial</span>
+          </div>
           <h3>Grafis Flyer Acara</h3>
           <p>Saya membuat desain flyer acara Masak Bareng yang digagas oleh Pertamina Bright Gas.</p>
         </div>
@@ -1072,7 +1270,7 @@
   </section>
 
   <!-- 8. Personal Projects (Banner Hijau Mint) -->
-  <section class="projects" id="personal">
+  <section class="projects" id="personal" data-group="personal">
     <div class="category-banner banner-green">
       <h2>Personal Projects</h2>
       <div class="category-count">
@@ -1084,16 +1282,24 @@
     <div class="project-grid">
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-shoot">Cinematography</span>
+            <span class="role-tag tag-edit">Color Grading</span>
+          </div>
           <h3>Cinematic Video</h3>
           <p>Saya mencoba mengabadikan momen liburan bersama pasangan dengan visual yang lebih baik.</p>
         </div>
         <div class="embed-wrapper youtube-embed">
-          <iframe src="https://www.youtube-nocookie.com/embed/q6Atqh6Yd14" title="Cinematic Video Liburan" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/q6Atqh6Yd14" title="Cinematic Video Liburan" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
       </div>
 
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-shoot">Cinematography</span>
+            <span class="role-tag tag-edit">Storytelling</span>
+          </div>
           <h3>Cinematic Video</h3>
           <p>Maternity Video bersama istri yang dikerjakan sendiri.</p>
         </div>
@@ -1106,21 +1312,29 @@
       
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-shoot">Videography</span>
+            <span class="role-tag tag-edit">Music Video</span>
+          </div>
           <h3>Music Video</h3>
           <p>Saya ikut terlibat dalam pembuatan video klip musik dari sebuah grup band metal asal Semarang.</p>
         </div>
         <div class="embed-wrapper youtube-embed">
-          <iframe src="https://www.youtube-nocookie.com/embed/RY4WlFzGfMY" title="Music Video Band Metal Semarang" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/RY4WlFzGfMY" title="Music Video Band Metal Semarang" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
       </div>
       
       <div class="project-card">
         <div>
+          <div class="role-tags">
+            <span class="role-tag tag-audio">Audio Mastering</span>
+            <span class="role-tag tag-edit">Music Video</span>
+          </div>
           <h3>Music Video dan Audio Mastering</h3>
           <p>Bersama teman-teman, saya membuat music cover mulai dari merekam tiap instrumen hingga merekam videonya.</p>
         </div>
         <div class="embed-wrapper youtube-embed">
-          <iframe src="https://www.youtube-nocookie.com/embed/l3LJOyqq9b4" title="Music Video dan Audio Mastering" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/l3LJOyqq9b4" title="Music Video dan Audio Mastering" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
       </div>
     </div>
@@ -1144,16 +1358,36 @@
 
   <footer>
     <div>&copy; 2026 Arif Galih Aji Himawan. All rights reserved.</div>
-    <a href="#">Kembali ke atas &uarr;</a>
   </footer>
 
-  <!-- Instagram & TikTok Embed Scripts -->
-  <script async src="https://www.instagram.com/embed.js"></script>
-  <script async src="https://www.tiktok.com/embed.js"></script>
+  <!-- Floating Quick-Jump Menu -->
+  <div class="floating-nav">
+    <div class="floating-menu" id="floatingMenu">
+      <div class="floating-menu-title">Lompat ke Kategori</div>
+      <a href="#podcast">1. Podcast</a>
+      <a href="#wonosobo">2. Pemkab Wonosobo</a>
+      <a href="#tanoto">3. Tanoto Foundation</a>
+      <a href="#kuliner">4. Konten Kuliner</a>
+      <a href="#jepara">5. Wisata Jepara</a>
+      <a href="#mograph">6. Motion Graphics</a>
+      <a href="#desain">7. Desain Grafis</a>
+      <a href="#personal">8. Personal Projects</a>
+      <a href="#kontak">9. Kontak Kolaborasi</a>
+    </div>
+    <div class="floating-actions">
+      <button class="fab-btn" id="menuToggle" aria-label="Buka Navigasi Kategori">
+        <i class="fas fa-bars"></i> Kategori
+      </button>
+      <a href="#" class="fab-btn fab-top" aria-label="Kembali ke atas">
+        <i class="fas fa-arrow-up"></i>
+      </a>
+    </div>
+  </div>
 
-  <!-- Lenis Smooth Scroll & Animasi Kartu Fluid -->
+  <!-- Lenis Smooth Scroll, Filter Kategori, Lazy Social Embeds & Floating Menu -->
   <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
   <script>
+    // 1. Lenis Smooth Scroll
     const lenis = new Lenis({
       duration: 1.25,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -1167,8 +1401,25 @@
     }
     requestAnimationFrame(raf);
 
+    // 2. Floating Quick-Jump Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const floatingMenu = document.getElementById('floatingMenu');
+
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      floatingMenu.classList.toggle('open');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!floatingMenu.contains(e.target) && e.target !== menuToggle) {
+        floatingMenu.classList.remove('open');
+      }
+    });
+
+    // 3. Smooth Anchor Scroll
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function (e) {
+        floatingMenu.classList.remove('open');
         const targetId = this.getAttribute('href');
         if (targetId === '#') {
           e.preventDefault();
@@ -1178,19 +1429,77 @@
         const targetEl = document.querySelector(targetId);
         if (targetEl) {
           e.preventDefault();
+          // Jika section sedang disembunyikan oleh filter, reset ke "Semua" dulu
+          if (targetEl.classList.contains('hidden-section')) {
+            document.querySelector('.filter-btn[data-filter="all"]').click();
+          }
           lenis.scrollTo(targetEl, { offset: -30 });
         }
       });
     });
 
+    // 4. Filter Kategori Interaktif
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectSections = document.querySelectorAll('.projects[data-group]');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const selectedFilter = btn.getAttribute('data-filter');
+
+        projectSections.forEach(section => {
+          if (selectedFilter === 'all' || section.getAttribute('data-group') === selectedFilter) {
+            section.classList.remove('hidden-section');
+            section.querySelectorAll('.project-card').forEach(card => {
+              card.classList.add('is-visible');
+            });
+          } else {
+            section.classList.add('hidden-section');
+          }
+        });
+
+        // Proses ulang embed Instagram jika baru dimunculkan
+        if (window.instgrm) {
+          window.instgrm.Embeds.process();
+        }
+      });
+    });
+
+    // 5. Animasi Muncul Kartu & Lazy Load Script Instagram/TikTok
+    let igLoaded = false;
+    let tiktokLoaded = false;
+
+    function loadSocialScript(src) {
+      const script = document.createElement('script');
+      script.src = src;
+      script.async = true;
+      document.body.appendChild(script);
+    }
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
+          const card = entry.target;
+          card.classList.add('is-visible');
+
+          // Muat skrip Instagram hanya saat kartu Instagram mulai terlihat
+          if (!igLoaded && card.querySelector('.instagram-media')) {
+            igLoaded = true;
+            loadSocialScript('https://www.instagram.com/embed.js');
+          }
+
+          // Muat skrip TikTok hanya saat kartu TikTok mulai terlihat
+          if (!tiktokLoaded && card.querySelector('.tiktok-embed')) {
+            tiktokLoaded = true;
+            loadSocialScript('https://www.tiktok.com/embed.js');
+          }
+
+          observer.unobserve(card);
         }
       });
-    }, { threshold: 0.1 });
+    }, { rootMargin: '200px 0px', threshold: 0.05 });
 
     document.querySelectorAll('.project-card').forEach((card) => {
       observer.observe(card);
